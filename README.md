@@ -1,1 +1,466 @@
 # datoamato
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>創作クラスタ キャラクタークイズ</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px 14px;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #f3f4f8;
+  color: #292d3a;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  width: min(100%, 620px);
+  background: white;
+  padding: 28px 22px;
+  border-radius: 16px;
+  box-shadow: 0 5px 24px #20243a12;
+}
+
+h1 { font-size: 1.45rem; }
+
+p { line-height: 1.7; }
+
+.muted {
+  color: #737887;
+  font-size: .92rem;
+}
+
+button, input {
+  width: 100%;
+  font: inherit;
+  border-radius: 9px;
+  padding: 12px;
+}
+
+button {
+  border: 0;
+  background: #5968a8;
+  color: white;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+input {
+  border: 1px solid #cfd3df;
+  margin-top: 8px;
+}
+
+.choice {
+  text-align: left;
+  background: #f1f2f7;
+  color: #292d3a;
+  border: 1px solid #e0e2eb;
+  margin-top: 8px;
+}
+
+.choice.selected {
+  border: 2px solid #5968a8;
+  background: #f0f2ff;
+}
+
+.question {
+  margin: 18px 0;
+  padding: 18px;
+  border-radius: 10px;
+  background: #f3f4f8;
+  font-size: 1.12rem;
+  font-weight: 650;
+  white-space: pre-wrap;
+}
+
+.result {
+  margin-top: 16px;
+  padding: 14px;
+  background: #eef4ee;
+  border-radius: 9px;
+}
+
+.hidden { display: none; }
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  color: #737887;
+  font-size: .9rem;
+}
+
+.candidate { margin-top: 7px; }
+
+.candidate small {
+  display: block;
+  color: #737887;
+  font-weight: 400;
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<section id="start">
+  <h1>創作クラスタ キャラクタークイズ</h1>
+  <p class="muted">全10問。何問正解できるかな？</p>
+  <button id="startButton">クイズに挑戦！</button>
+</section>
+
+<section id="play" class="hidden">
+  <div class="topline">
+    <span id="progress"></span>
+    <span id="liveScore"></span>
+  </div>
+
+  <div id="question" class="question"></div>
+
+  <p class="muted">
+    キャラクター名・読み・愛称で検索して、答えを選んでください。
+  </p>
+
+  <input id="search" type="text" placeholder="例：ゆうま">
+
+  <div id="candidates"></div>
+
+  <button id="answerButton" disabled>回答する</button>
+
+  <div id="feedback" aria-live="polite"></div>
+
+  <button id="nextButton" class="hidden">次の問題へ</button>
+</section>
+
+<section id="finish" class="hidden">
+  <h1>クイズ終了！</h1>
+  <p id="finalScore" style="font-size:1.35rem;font-weight:700"></p>
+  <p id="comment" class="muted"></p>
+  <button id="retryButton">もう一度挑戦する</button>
+</section>
+
+</main>
+
+<script>
+
+// ======================================
+// キャラクター登録
+// ======================================
+
+const characters = [
+  {
+    id: "c001",
+    name: "永源悠真",
+    author: "作者A",
+    profile: "穏やかで、少し皮肉屋な少年",
+    aliases: ["ゆうま", "ユーマ", "えいげん"]
+  },
+  {
+    id: "c002",
+    name: "柚木悠真",
+    author: "作者B",
+    profile: "勝ち気で行動的な少年",
+    aliases: ["ゆずき", "ゆうま"]
+  }
+];
+
+// ======================================
+// 問題登録
+// 10問以上登録してください。
+// ======================================
+
+const questions = [
+  { text: "穏やかで、少し皮肉屋な少年は誰？", characterId: "c001" },
+  { text: "勝ち気で行動的な少年は誰？", characterId: "c002" },
+  { text: "サンプル問題3", characterId: "c001" },
+  { text: "サンプル問題4", characterId: "c002" },
+  { text: "サンプル問題5", characterId: "c001" },
+  { text: "サンプル問題6", characterId: "c002" },
+  { text: "サンプル問題7", characterId: "c001" },
+  { text: "サンプル問題8", characterId: "c002" },
+  { text: "サンプル問題9", characterId: "c001" },
+  { text: "サンプル問題10", characterId: "c002" }
+];
+
+// ======================================
+// 基本設定
+// ======================================
+
+const $ = id => document.getElementById(id);
+
+let quizQuestions = [];
+let questionIndex = 0;
+let score = 0;
+let selectedId = "";
+let answered = false;
+
+const QUIZ_COUNT = 10;
+
+// ======================================
+// データ確認
+// ======================================
+
+function validateData() {
+  const ids = characters.map(c => c.id);
+
+  if (ids.some(id => !id) || new Set(ids).size !== ids.length) {
+    alert("キャラクターIDに空欄または重複があります。");
+    return false;
+  }
+
+  const validIds = new Set(ids);
+
+  const validQuestions = questions.filter(q =>
+    q &&
+    typeof q.text === "string" &&
+    q.text.trim() &&
+    validIds.has(q.characterId)
+  );
+
+  if (validQuestions.length < QUIZ_COUNT) {
+    alert("有効な問題が10問以上必要です。\n問題文とcharacterIdを確認してください。");
+    return false;
+  }
+
+  return validQuestions;
+}
+
+// ======================================
+// 共通処理
+// ======================================
+
+function shuffle(items) {
+  const copy = [...items];
+
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+
+  return copy;
+}
+
+function normalize(value) {
+  return String(value ?? "")
+    .toLowerCase()
+    .replace(/[ 　\t・ー\-＿_]/g, "");
+}
+
+// ======================================
+// キャラクター検索
+// ======================================
+
+function findMatches(query) {
+  const q = normalize(query);
+
+  if (!q) return [];
+
+  return characters.filter(c => {
+    const terms = [c.name, ...(c.aliases || [])]
+      .map(normalize)
+      .filter(Boolean);
+
+    return terms.some(term =>
+      term.includes(q) || q.includes(term)
+    );
+  }).slice(0, 10);
+}
+
+// ======================================
+// 候補表示
+// ======================================
+
+function showCandidates() {
+  selectedId = "";
+  $("answerButton").disabled = true;
+
+  const area = $("candidates");
+  area.replaceChildren();
+
+  const query = $("search").value.trim();
+
+  if (!query) return;
+
+  const matches = findMatches(query);
+
+  if (!matches.length) {
+    const message = document.createElement("p");
+    message.className = "muted";
+    message.textContent = "見つかりませんでした。";
+    area.appendChild(message);
+    return;
+  }
+
+  matches.forEach(c => {
+    const button = document.createElement("button");
+    button.className = "choice candidate";
+    button.type = "button";
+
+    const name = document.createElement("strong");
+    name.textContent = c.name;
+
+    const info = document.createElement("small");
+    info.textContent = `作者：${c.author}　${c.profile}`;
+
+    button.append(name, info);
+
+    button.addEventListener("click", () => {
+      selectedId = c.id;
+
+      area.querySelectorAll("button").forEach(b => {
+        b.classList.remove("selected");
+      });
+
+      button.classList.add("selected");
+      $("answerButton").disabled = false;
+    });
+
+    area.appendChild(button);
+  });
+}
+
+// ======================================
+// 問題表示
+// ======================================
+
+function showQuestion() {
+  selectedId = "";
+  answered = false;
+
+  $("search").value = "";
+  $("search").disabled = false;
+
+  $("candidates").replaceChildren();
+  $("feedback").replaceChildren();
+
+  $("answerButton").disabled = true;
+  $("answerButton").classList.remove("hidden");
+
+  $("nextButton").classList.add("hidden");
+
+  $("progress").textContent =
+    `第${questionIndex + 1}問 / ${quizQuestions.length}問`;
+
+  $("liveScore").textContent = `正解 ${score}問`;
+
+  $("question").textContent =
+    quizQuestions[questionIndex].text;
+}
+
+// ======================================
+// クイズ開始
+// ======================================
+
+function startQuiz() {
+  const validQuestions = validateData();
+
+  if (!validQuestions) return;
+
+  quizQuestions = shuffle(validQuestions).slice(0, QUIZ_COUNT);
+
+  questionIndex = 0;
+  score = 0;
+
+  $("start").classList.add("hidden");
+  $("finish").classList.add("hidden");
+  $("play").classList.remove("hidden");
+
+  showQuestion();
+}
+
+// ======================================
+// 回答処理
+// ======================================
+
+function submitAnswer() {
+  if (answered || !selectedId) return;
+
+  answered = true;
+
+  const q = quizQuestions[questionIndex];
+  const correct = selectedId === q.characterId;
+
+  const answerCharacter =
+    characters.find(c => c.id === q.characterId);
+
+  if (correct) score++;
+
+  $("liveScore").textContent = `正解 ${score}問`;
+
+  const result = document.createElement("div");
+  result.className = "result";
+
+  const status = document.createElement("strong");
+  status.textContent = correct ? "正解！" : "不正解…";
+
+  const answer = document.createElement("p");
+  answer.textContent = `正解は「${answerCharacter.name}」でした。`;
+
+  result.append(status, answer);
+  $("feedback").replaceChildren(result);
+
+  $("answerButton").classList.add("hidden");
+  $("nextButton").classList.remove("hidden");
+
+  $("search").disabled = true;
+
+  $("candidates").querySelectorAll("button").forEach(b => {
+    b.disabled = true;
+  });
+}
+
+// ======================================
+// 次の問題・結果表示
+// ======================================
+
+function nextQuestion() {
+  if (!answered) return;
+
+  questionIndex++;
+
+  if (questionIndex >= quizQuestions.length) {
+    $("play").classList.add("hidden");
+    $("finish").classList.remove("hidden");
+
+    $("finalScore").textContent =
+      `${quizQuestions.length}問中 ${score}問正解！`;
+
+    $("comment").textContent =
+      score === 10 ? "全問正解！お見事！" :
+      score >= 7 ? "かなり詳しい！" :
+      score >= 4 ? "なかなかの成績！" :
+      "これからもっと覚えていこう！";
+
+    return;
+  }
+
+  showQuestion();
+}
+
+// ======================================
+// ボタン・入力イベント
+// ======================================
+
+$("startButton").addEventListener("click", startQuiz);
+$("retryButton").addEventListener("click", startQuiz);
+
+$("search").addEventListener("input", showCandidates);
+
+$("answerButton").addEventListener("click", submitAnswer);
+
+$("nextButton").addEventListener("click", nextQuestion);
+
+</script>
+</body>
+</html>
