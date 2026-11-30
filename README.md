@@ -1,4 +1,3 @@
-# datoamato
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -92,6 +91,10 @@ input {
   border-radius: 9px;
 }
 
+.result.wrong {
+  background: #fdf0f0;
+}
+
 .hidden { display: none; }
 
 .topline {
@@ -161,17 +164,17 @@ input {
 const characters = [
   {
     id: "c001",
-    name: "永源悠真",
-    author: "作者A",
-    profile: "穏やかで、少し皮肉屋な少年",
-    aliases: ["ゆうま", "ユーマ", "えいげん"]
+    name: "日限 凪",
+    author: "打倒甘党角砂糖",
+    profile: "ツンデレな弱い少年",
+    aliases: ["なぎ", "凪", "ひぎり"]
   },
   {
     id: "c002",
-    name: "柚木悠真",
-    author: "作者B",
-    profile: "勝ち気で行動的な少年",
-    aliases: ["ゆずき", "ゆうま"]
+    name: "姶良空雨",
+    author: "打倒甘党角砂糖",
+    profile: "元気で明るい可愛い少年",
+    aliases: ["あいら", "空雨", "くう"]
   }
 ];
 
@@ -181,7 +184,7 @@ const characters = [
 // ======================================
 
 const questions = [
-  { text: "穏やかで、少し皮肉屋な少年は誰？", characterId: "c001" },
+  { text: "「…別に。お前のためじゃないし。勘違いしないでよ」", characterId: "c001" },
   { text: "勝ち気で行動的な少年は誰？", characterId: "c002" },
   { text: "サンプル問題3", characterId: "c001" },
   { text: "サンプル問題4", characterId: "c002" },
@@ -254,7 +257,8 @@ function shuffle(items) {
 function normalize(value) {
   return String(value ?? "")
     .toLowerCase()
-    .replace(/[ 　\t・ー\-＿_]/g, "");
+    .replace(/[\u30a1-\u30f6]/g, m => String.fromCharCode(m.charCodeAt(0) - 0x60))
+    .replace(/[  \t・ー\-＿_]/g, "");
 }
 
 // ======================================
@@ -311,7 +315,7 @@ function showCandidates() {
     name.textContent = c.name;
 
     const info = document.createElement("small");
-    info.textContent = `作者：${c.author}　${c.profile}`;
+    info.textContent = `作者：${c.author} ${c.profile}`;
 
     button.append(name, info);
 
@@ -399,7 +403,7 @@ function submitAnswer() {
   $("liveScore").textContent = `正解 ${score}問`;
 
   const result = document.createElement("div");
-  result.className = "result";
+  result.className = correct ? "result" : "result wrong";
 
   const status = document.createElement("strong");
   status.textContent = correct ? "正解！" : "不正解…";
