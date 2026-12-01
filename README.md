@@ -175,7 +175,21 @@ const characters = [
     author: "打倒甘党角砂糖",
     profile: "元気で明るい可愛い少年",
     aliases: ["あいら", "空雨", "くう"]
-  }
+  },
+  {
+    id: "c003",
+    name: "松寿丸",
+    author: "猫派の平成歴女",
+    profile: "元気で明るい可愛い少年",
+    aliases: ["しょうじゅまる", "松寿丸", "まつじゅまる"]
+  }, 
+  {
+    id: "c004",
+    name: "亜霊",
+    author: "Array",
+    profile: "幽霊の亜種な敬語ピアス",
+    aliases: ["あれい", "亜霊"]
+  },
 ];
 
 // ======================================
@@ -185,7 +199,7 @@ const characters = [
 
 const questions = [
   { text: "「…別に。お前のためじゃないし。勘違いしないでよ」", characterId: "c001" },
-  { text: "勝ち気で行動的な少年は誰？", characterId: "c002" },
+  { text: "「えへへ～っ！ボクもねっ！大好きだよ～～っ！！」", characterId: "c002" },
   { text: "サンプル問題3", characterId: "c001" },
   { text: "サンプル問題4", characterId: "c002" },
   { text: "サンプル問題5", characterId: "c001" },
