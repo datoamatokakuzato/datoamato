@@ -206,7 +206,7 @@ const characters = [
   },    
   {
     id: "c007",
-    name: ""梨々香",
+    name: "梨々香",
     author: "桜野",
     profile: "大人しめで暗い虐められ高校生",
     aliases: ["梨々香", "りりか"]
@@ -222,8 +222,8 @@ const questions = [
   { text: "「…別に。お前のためじゃないし。勘違いしないでよ」", characterId: "c001" },
   { text: "「えへへ～っ！ボクもねっ！大好きだよ～～っ！！」", characterId: "c002" },
   { text: "「なんじゃなんじゃ皆して楽しそうじゃのぉ」", characterId: "c003" },
-  { text: "「ひどいですね！　泣きますよ？　十六歳が泣いてる姿見たくないでしょう？」", characterId: "c005" },
-  { text: "「死なないといいね〜。生きるに賭けてあげようか？　損させないでね」", characterId: "c006" },
+  { text: "「ひどいですね！ 泣きますよ？ 十六歳が泣いてる姿見たくないでしょう？」", characterId: "c005" },
+  { text: "「死なないといいね〜。生きるに賭けてあげようか？ 損させないでね」", characterId: "c006" },
   { text: "「大人、ですか 僕は精神が子供で止まったままの人間ですよ」", characterId: "c007" },
   { text: "サンプル問題7", characterId: "c001" },
   { text: "サンプル問題8", characterId: "c002" },
