@@ -180,16 +180,30 @@ const characters = [
     id: "c003",
     name: "松寿丸",
     author: "猫派の平成歴女",
-    profile: "元気で明るい可愛い少年",
+    profile: "元人間の狐のおじいちゃん",
     aliases: ["しょうじゅまる", "松寿丸", "まつじゅまる"]
-  }, 
+  },   
   {
     id: "c004",
+    name: "篠目",
+    author: "猫派の平成歴女",
+    profile: "松寿丸の従者のお兄さん",
+    aliases: ["ささめ", "篠目"]
+  },
+  {
+    id: "c005",
     name: "亜霊",
     author: "Array",
     profile: "幽霊の亜種な敬語ピアス",
     aliases: ["あれい", "亜霊"]
-  },
+  }, 
+  {
+    id: "c006",
+    name: "鬼灯",
+    author: "Array",
+    profile: "胡散臭い貧乏隠れ不憫お兄さん",
+    aliases: ["ほおずき", "鬼灯", "きとう"]
+  },  
 ];
 
 // ======================================
@@ -200,7 +214,7 @@ const characters = [
 const questions = [
   { text: "「…別に。お前のためじゃないし。勘違いしないでよ」", characterId: "c001" },
   { text: "「えへへ～っ！ボクもねっ！大好きだよ～～っ！！」", characterId: "c002" },
-  { text: "サンプル問題3", characterId: "c001" },
+  { text: "「あやつが好きな死に一番近いところにずっといられるんだ、さぞ幸せだろうな」", characterId: "c003" },
   { text: "サンプル問題4", characterId: "c002" },
   { text: "サンプル問題5", characterId: "c001" },
   { text: "サンプル問題6", characterId: "c002" },
