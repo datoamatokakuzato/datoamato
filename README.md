@@ -257,15 +257,29 @@ const characters = [
     id: "c014",
     name: "昂揚 椛",
     author: "桜野",
-    profile: "ミステリアスに見せかけたストーカー",
+    profile: "明るくて口の悪い別人格",
     aliases: ["こうよう", "もみじ", "昂揚", "もみじ"]
   },
   {
     id: "c015",
     name: "青海 ハク",
     author: "yuino",
-    profile: "少年医師",
+    profile: "医師の少年",
     aliases: ["あおうみ", "青海", "はく", "ハク"]
+  },
+  {
+    id: "c016",
+    name: "白霊",
+    author: "そらのねこ",
+    profile: "愛情不足上級幽霊",
+    aliases: ["はれ", "白霊", "しろれい"]
+  },
+  {
+    id: "c017",
+    name: "如月 葉月",
+    author: "桜野",
+    profile: "二郎系ラーメン愛好家系ギャル残念美人",
+    aliases: ["きさらぎ", "如月", "はずき", "はづき", "葉月"]
   }
 ];
 
@@ -288,7 +302,9 @@ const questions = [
   { text: "「⋯貴方たち人間のせいで、全部、全部、壊れたの。」", characterId: "c012" },
   { text: "「あいつより俺の方があの人のそばにいるべきです」", characterId: "c013" },
   { text: "「なんやこのクソガキ」", characterId: "c014" },
-  { text: "「怒る、した。許す、しない」", characterId: "c015" }
+  { text: "「怒る、した。許す、しない」", characterId: "c015" },
+  { text: "「今日はありがとー！じゃぁねーっ！⋯ﾁｯ」", characterId: "c016" },
+  { text: "「次回！【OCの名前】死す、デュエルスタンバイッ！」", characterId: "c017" }
 ];
 
 // ======================================
