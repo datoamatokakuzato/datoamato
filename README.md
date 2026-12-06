@@ -223,7 +223,7 @@ const characters = [
     name: "紺白",
     author: "sky",
     profile: "普通じゃないくらいに普通な女の子",
-    aliases: ["木葉", "このは", "きのは"]
+    aliases: ["紺白", "こはく"]
   },
   {
     id: "c0010",
