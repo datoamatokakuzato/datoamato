@@ -171,7 +171,7 @@ const characters = [
   },
   {
     id: "c002",
-    name: "姶良空雨",
+    name: "姶良 空雨",
     author: "打倒甘党角砂糖",
     profile: "元気で明るい可愛い少年",
     aliases: ["あいら", "空雨", "くう"]
@@ -192,10 +192,10 @@ const characters = [
   },
   {
     id: "c005",
-    name: "亜霊",
+    name: "宵宮 亜霊",
     author: "Array",
     profile: "幽霊の亜種な敬語ピアス",
-    aliases: ["あれい", "亜霊"]
+    aliases: ["あれい", "亜霊", "よいみや"]
   }, 
   {
     id: "c006",
@@ -206,38 +206,38 @@ const characters = [
   },    
   {
     id: "c007",
-    name: "梨々香",
+    name: "桜野 梨々香",
     author: "桜野",
     profile: "大人しめで暗い虐められ高校生",
-    aliases: ["梨々香", "りりか"]
+    aliases: ["梨々香", "りりか", "さくらの"]
   },
   {
     id: "c008",
-    name: "木葉",
+    name: "森野 木葉",
     author: "sky",
     profile: "普通じゃないくらいに普通な女の子",
-    aliases: ["木葉", "このは", "きのは"]
+    aliases: ["木葉", "このは", "きのは", "もりの"]
   },
   {
     id: "c009",
-    name: "紺白",
+    name: "雪 紺白",
     author: "sky",
     profile: "普通じゃないくらいに普通な女の子",
-    aliases: ["紺白", "こんしろ", "こはく"]
+    aliases: ["紺白", "こんしろ", "こはく", "すすぎ"]
   },
   {
     id: "c0010",
-    name: "曙",
+    name: "依乃日　曙",
     author: "yuino",
     profile: "人懐っこい双子の片割れ",
-    aliases: ["曙", "あけぼの"]
+    aliases: ["曙", "あけぼの", "いのひ"]
   },
   {
     id: "c0011",
-    name: "宵",
+    name: "依乃日 宵",
     author: "yuino",
     profile: "人見知りな双子の片割れ",
-    aliases: ["宵", "よい"]
+    aliases: ["宵", "よい", "いのひ"]
   },
 ];
 
