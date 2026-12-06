@@ -135,7 +135,7 @@ input {
     キャラクター名・読み・愛称で検索して、答えを選んでください。
   </p>
 
-  <input id="search" type="text" placeholder="例：ゆうま">
+  <input id="search" type="text" placeholder="例：なぎ">
 
   <div id="candidates"></div>
 
@@ -211,6 +211,34 @@ const characters = [
     profile: "大人しめで暗い虐められ高校生",
     aliases: ["梨々香", "りりか"]
   },
+  {
+    id: "c008",
+    name: "木葉",
+    author: "sky",
+    profile: "普通じゃないくらいに普通な女の子",
+    aliases: ["木葉", "このは", "きのは"]
+  },
+  {
+    id: "c009",
+    name: "紺白",
+    author: "sky",
+    profile: "普通じゃないくらいに普通な女の子",
+    aliases: ["木葉", "このは", "きのは"]
+  },
+  {
+    id: "c0010",
+    name: "曙",
+    author: "yuino",
+    profile: "人懐っこい双子の片割れ",
+    aliases: ["曙", "あけぼの"]
+  },
+  {
+    id: "c0011",
+    name: "宵",
+    author: "yuino",
+    profile: "人見知りな双子の片割れ",
+    aliases: ["宵", "よい"]
+  },
 ];
 
 // ======================================
@@ -225,10 +253,10 @@ const questions = [
   { text: "「ひどいですね！ 泣きますよ？ 十六歳が泣いてる姿見たくないでしょう？」", characterId: "c005" },
   { text: "「死なないといいね〜。生きるに賭けてあげようか？ 損させないでね」", characterId: "c006" },
   { text: "「大人、ですか 僕は精神が子供で止まったままの人間ですよ」", characterId: "c007" },
-  { text: "サンプル問題7", characterId: "c001" },
-  { text: "サンプル問題8", characterId: "c002" },
-  { text: "サンプル問題9", characterId: "c001" },
-  { text: "サンプル問題10", characterId: "c002" }
+  { text: "「わっ、えっと、その、また、お話ししましょう！です…………………」", characterId: "c0011" },
+  { text: "「平和が1番、でしょ？」", characterId: "c008" },
+  { text: "「ふふ、もうすぐ冬だよねぇ、嬉しいな」", characterId: "c009" },
+  { text: "「出来損ないは外をまともに歩くことすらできないんですね。せめて手でも繋ぎますか」", characterId: "c0010" }
 ];
 
 // ======================================
